@@ -1,0 +1,12 @@
+config.json
+wordlists/rockyou.txt
+logs/results.json
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+venv/
+.venv/
+.vscode/
+.DS_Store
+Thumbs.db

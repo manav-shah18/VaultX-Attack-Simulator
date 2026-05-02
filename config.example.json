@@ -1,0 +1,20 @@
+{
+  "target_base_url": "http://127.0.0.1:5000",
+  "login_endpoint": "/login",
+  "register_endpoint": "/register",
+  "logout_endpoint": "/logout",
+  "vault_endpoint": "/vault",
+  "vault_get_endpoint": "/vault/get",
+  "vault_add_endpoint": "/vault/add",
+  "alert_endpoint": "/alerts",
+  "breach_check_endpoint": "/breach/check",
+  "analyze_endpoint": "/analyze",
+  "test_username": "your_test_username",
+  "test_password": "your_test_password",
+  "honey_entry_id": "PASTE_HONEY_ENTRY_ID_FROM_MONGODB_HERE",
+  "brute_force_max_length": 4,
+  "request_timeout_seconds": 5,
+  "dictionary_wordlist": "wordlists/rockyou.txt",
+  "mongodb_uri": "mongodb://localhost:27017",
+  "mongodb_db_name": "password_manager"
+}

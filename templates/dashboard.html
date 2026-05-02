@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ATTACKER SIMULATOR</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Top Header -->
+  <div class="header">
+    <h1>⚔ ATTACKER SIMULATOR</h1>
+    <span id="target-display">Target: Loading...</span>
+  </div>
+
+  <!-- Attack Selector Cards -->
+  <div class="attack-grid">
+    <div class="attack-card primary" onclick="selectAttack('brute_force')">
+      <h2>💀 BRUTE FORCE</h2>
+      <p>Try all password combinations</p>
+      <span class="badge-primary">PRIMARY</span>
+    </div>
+    <div class="attack-card primary" onclick="selectAttack('honey_trap')">
+      <h2>🍯 HONEY TRAP</h2>
+      <p>Trigger intrusion detection</p>
+      <span class="badge-primary">PRIMARY</span>
+    </div>
+    <div class="attack-card" onclick="selectAttack('dictionary')">
+      <h2>📖 DICTIONARY</h2>
+      <p>Try 14M common passwords</p>
+    </div>
+    <div class="attack-card" onclick="selectAttack('nosql')">
+      <h2>💉 NOSQL INJECT</h2>
+      <p>MongoDB operator payloads</p>
+    </div>
+    <div class="attack-card" onclick="selectAttack('vault_theft')">
+      <h2>🔓 VAULT THEFT</h2>
+      <p>Read raw MongoDB data</p>
+    </div>
+    <div class="attack-card" onclick="selectAttack('replay')">
+      <h2>🔄 REPLAY</h2>
+      <p>Reuse expired session tokens</p>
+    </div>
+  </div>
+
+  <!-- Launch Button -->
+  <div class="launch-area">
+    <button class="launch-btn" onclick="launchAttack()">▶ LAUNCH ATTACK</button>
+  </div>
+
+  <!-- Stats Panel -->
+  <div class="stats-panel">
+    <div class="stat"><span class="stat-label">ATTEMPTS</span><span id="stat-attempts" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">BLOCKED</span><span id="stat-blocked" class="stat-value">0</span></div>
+    <div class="stat"><span class="stat-label">ELAPSED</span><span id="stat-elapsed" class="stat-value">0s</span></div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-track">
+    <div id="progress-bar" class="progress-bar" style="width:0%"></div>
+  </div>
+
+  <!-- Result Badge -->
+  <div id="result-badge" class="result-badge hidden"></div>
+
+  <!-- Live Log Terminal -->
+  <div id="log-terminal" class="log-terminal">
+    <p class="log-line">[ ATTACKER SIMULATOR READY ] Select an attack and press LAUNCH.</p>
+  </div>
+
+  <!-- Report Button (hidden until attack done) -->
+  <button id="report-btn" class="report-btn hidden" onclick="downloadReport()">📄 DOWNLOAD REPORT</button>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

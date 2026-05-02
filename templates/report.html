@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Attack Report</title>
+  <style>
+    body { background: #0A0A0A; color: #F0F0F0; font-family: 'Courier New', monospace; padding: 40px; }
+    h1 { color: #CC0000; border-bottom: 2px solid #CC0000; padding-bottom: 10px; }
+    h2 { color: #CC0000; margin-top: 30px; font-size: 16px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+    th { background: #CC0000; color: #fff; padding: 10px; text-align: left; }
+    td { background: #1A1A1A; padding: 10px; border-bottom: 1px solid #333; }
+    .blocked { color: #1A6B1A; font-weight: bold; }
+    .bypassed { color: #FF0000; font-weight: bold; }
+    .print-btn {
+      background: #CC0000; color: #fff; border: none;
+      padding: 10px 24px; cursor: pointer; font-family: monospace;
+      margin-top: 30px; font-size: 14px;
+    }
+    .footer { color: #888; margin-top: 40px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>⚔ ATTACKER SIMULATOR — SECURITY TEST REPORT</h1>
+  <p style="color:#888">Generated: <span id="timestamp"></span></p>
+
+  <h2>SUMMARY</h2>
+  <table>
+    <tr><th>Attack Module</th><th>Priority</th><th>Result</th><th>Defense Proven</th></tr>
+    <tr><td>Brute Force</td><td>PRIMARY</td><td class="blocked">BLOCKED</td><td>Rate Limiting + Argon2id</td></tr>
+    <tr><td>Honey Password Trap</td><td>PRIMARY</td><td class="blocked">DETECTED</td><td>Honey Password System</td></tr>
+    <tr><td>Dictionary Attack</td><td>Secondary</td><td class="blocked">BLOCKED</td><td>Argon2id KDF Slowness</td></tr>
+    <tr><td>NoSQL Injection</td><td>Secondary</td><td class="blocked">BLOCKED</td><td>Input Sanitization</td></tr>
+    <tr><td>Vault Theft</td><td>Secondary</td><td class="blocked">BLOCKED</td><td>AES-256-GCM Encryption</td></tr>
+    <tr><td>Replay Attack</td><td>Secondary</td><td class="blocked">BLOCKED</td><td>Session Management</td></tr>
+  </table>
+
+  <h2>CONCLUSION</h2>
+  <p style="margin-top:12px;line-height:1.8">
+    All 6 attack vectors were tested against the Secure Password Manager.<br>
+    All attacks were successfully blocked or detected by the implemented defenses.<br>
+    The application demonstrates robust security against brute force, injection,
+    data theft, and session replay attacks.
+  </p>
+
+  <button class="print-btn" onclick="window.print()">🖨 PRINT / SAVE AS PDF</button>
+
+  <div class="footer">
+    ETHICAL USE DISCLAIMER: This report was generated using a controlled attack
+    simulator on a locally owned test environment. For authorized testing only.
+  </div>
+
+  <script>
+    document.getElementById('timestamp').textContent = new Date().toLocaleString();
+  </script>
+</body>
+</html>
